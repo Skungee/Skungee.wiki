@@ -84,4 +84,54 @@ SkungeeReceivedEvent - Called when a BungeePacket has been received from Bungeec
 SkungeeReturningEvent - Called when a BungeePacket is requesting a returned value.
 ```
 
+## Bungeecord side
+An example of sending a custom packet back to Spigot and also reading an incoming one;
+```java
+SkungeePlayer[] skungees = SkungeeAPI.getPlayersFrom((ProxiedPlayer[]) players); //un-needed cast, just example for explanation.
+SkungeePacket packet = new SkungeeAPI.BungeePacketBuilder()
+		.withType(BungeePacketType.CUSTOM)
+		.withName("Custom-Packet-Example")
+		.withObject(customObject)
+		.withPlayers(skungees)
+		.isReturnable(true)
+		.build();
+Object data;
+//May return multiples if two have same name.
+ConnectedServer[] servers = SkungeeAPI.getConnectedServers("Hub")
+try {
+	data= SkungeeAPI.sendPacket(packet, servers);
+} catch (IllegalAccessException e) {
+	e.printStackTrace();
+}
+```
+The above will send a request to the Hub Spigot server (example) and return a data object that the Spigot returns from.
+
+You can also listen for events and use the direct send node too.
+```java
+new SkungeeAPI.BungeePacketBuilder()
+		.withType(BungeePacketType.CUSTOM)
+		.withName("Custom-Packet-Example")
+		.withObject(customObject)
+		.withPlayers((ProxiedPlayer[]) players)
+		.isReturnable(true)
+		.send();
+
+@EventHandler
+public void onPacketReturning(BungeeReturnedEvent event) {
+	BungeePacket packet = event.getPacket();
+	if (packet.getType() == BungeePacketType.CUSTOM) {
+		if (packet.getName().equals("Custom-Packet-Example")) {
+			Object returned = event.getReturnedObject();
+			//code here
+		}
+	}
+}
+```
+Bungee side Skungee events are the same as Spigot just with opposite packets;
+```
+BungeeReturnedEvent - Called when the returned value from Spigot comes back from the BungeePacket. Not cancellable.
+BungeeSendingEvent - Called when sending a BungeePacket to a Spigot server.
+BungeeReceivedEvent - Called when a SkungeePacket has been received from a Spigot server.
+BungeeReturningEvent - Called when a SkungeePacket is requesting a returned value.
+```
 
