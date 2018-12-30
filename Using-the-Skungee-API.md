@@ -140,10 +140,12 @@ BungeeReturningEvent - Called when a SkungeePacket is requesting a returned valu
 @EventHandler
 public void onPacketReturning(SkungeeReturningEvent event) {
 	BungeePacket packet = event.getPacket();
-	if (packet.getType() == BungeePacketType.CUSTOM) {
-		if (packet.getName().equals("Custom-Packet-Example")) {
-			//code here
-			packet.setObject(object);
+	if (packet.isReturnable() {
+		if (packet.getType() == BungeePacketType.CUSTOM) {
+			if (packet.getName().equals("Custom-Packet-Example")) {
+				//code here
+				packet.setObject(object);
+			}
 		}
 	}
 }
