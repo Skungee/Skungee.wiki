@@ -109,7 +109,6 @@ The above will send a request to the Hub Spigot server (example) and return a da
 You can also listen for events and use the direct send node too.
 ```java
 new SkungeeAPI.BungeePacketBuilder()
-		.withType(BungeePacketType.CUSTOM)
 		.withName("Custom-Packet-Example")
 		.withObject(customObject)
 		.withPlayers((ProxiedPlayer[]) players)
