@@ -114,7 +114,7 @@ new SkungeeAPI.BungeePacketBuilder()
 		.withObject(customObject)
 		.withPlayers((ProxiedPlayer[]) players)
 		.isReturnable(true)
-		.send();
+		.send(servers);
 
 @EventHandler
 public void onPacketReturning(BungeeReturnedEvent event) {
