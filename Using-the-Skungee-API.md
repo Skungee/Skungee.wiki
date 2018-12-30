@@ -60,7 +60,7 @@ try {
 ```
 The above will send a request to the Bungeecord and return a set of the servers in matching order of the player array input.
 
-Alternatively you can also just directly send the packet and listen in via the event handler.
+Alternatively you can also just directly send the packet and listen in via the event handler. Good for when you want to handle packets as is.
 You can also directly input the server platforms main player handler object.
 ```java
 new SkungeeAPI.SkungeePacketBuilder()
@@ -71,6 +71,7 @@ new SkungeeAPI.SkungeePacketBuilder()
 
 @EventHandler
 public void onPacketReturning(SkungeeReturnedEvent event) {
-    Set<String> servers = (Set<String>) event.getReturnedObject();
+	if (event.getPacket().getType() == SkungeePacketType.PLAYERSERVER)
+		Set<String> servers = (Set<String>) event.getReturnedObject();
 }
 ```
