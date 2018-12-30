@@ -89,7 +89,7 @@ An example of sending a custom packet back to Spigot and also reading an incomin
 ```java
 SkungeePlayer[] skungees = SkungeeAPI.getPlayersFrom((ProxiedPlayer[]) players); //un-needed cast, just example for explanation.
 SkungeePacket packet = new SkungeeAPI.BungeePacketBuilder()
-		.withType(BungeePacketType.CUSTOM)
+		.withType(BungeePacketType.CUSTOM) //This is not needed, it's already CUSTOM by default. For example.
 		.withName("Custom-Packet-Example")
 		.withObject(customObject)
 		.withPlayers(skungees)
