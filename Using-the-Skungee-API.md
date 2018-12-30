@@ -135,3 +135,16 @@ BungeeReceivedEvent - Called when a SkungeePacket has been received from a Spigo
 BungeeReturningEvent - Called when a SkungeePacket is requesting a returned value.
 ```
 
+### Spigot side handling of a returnable
+```java
+@EventHandler
+public void onPacketReturning(SkungeeReturningEvent event) {
+	BungeePacket packet = event.getPacket();
+	if (packet.getType() == BungeePacketType.CUSTOM) {
+		if (packet.getName().equals("Custom-Packet-Example")) {
+			//code here
+			packet.setObject(object);
+		}
+	}
+}
+```
