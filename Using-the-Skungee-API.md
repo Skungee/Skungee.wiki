@@ -99,7 +99,7 @@ Object data;
 //May return multiples if two have same name.
 ConnectedServer[] servers = SkungeeAPI.getConnectedServers("Hub")
 try {
-	data= SkungeeAPI.sendPacket(packet, servers);
+	data = SkungeeAPI.sendPacket(packet, servers);
 } catch (IllegalAccessException e) {
 	e.printStackTrace();
 }
