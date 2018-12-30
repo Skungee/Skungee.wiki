@@ -76,3 +76,12 @@ public void onPacketReturning(SkungeeReturnedEvent event) {
 		Set<String> servers = (Set<String>) event.getReturnedObject();
 }
 ```
+Spigot side Skungee events include;
+```
+SkungeeReturnedEvent - Called when the returned value from Bungeecord comes back from the SkungeePacket. Not cancellable.
+SkungeeSendingEvent - Called when sending a SkungeePacket to the Bungeecord.
+SkungeeReceivedEvent - Called when a BungeePacket has been received from Bungeecord.
+SkungeeReturningEvent - Called when a BungeePacket is requesting a returned value.
+```
+
+
