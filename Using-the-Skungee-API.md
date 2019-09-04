@@ -73,7 +73,7 @@ new SkungeeAPI.SkungeePacketBuilder()
 @EventHandler
 public void onPacketReturning(SkungeeReturnedEvent event) {
 	if (event.getPacket().getType() == SkungeePacketType.PLAYERSERVER)
-		Set<String> servers = (Set<String>) event.getReturnedObject();
+		Set<String> servers = (Set<String>) event.getObject();
 }
 ```
 Spigot side Skungee events include;
@@ -97,7 +97,7 @@ SkungeePacket packet = new SkungeeAPI.BungeePacketBuilder()
 		.build();
 Object data;
 //May return multiples if two have same name.
-ConnectedServer[] servers = SkungeeAPI.getConnectedServers("Hub")
+ConnectedServer[] servers = SkungeeAPI.getConnectedServers("Hub", "Skyblock")
 try {
 	data = SkungeeAPI.sendPacket(packet, servers);
 } catch (IllegalAccessException e) {
@@ -119,8 +119,8 @@ new SkungeeAPI.BungeePacketBuilder()
 public void onPacketReturning(BungeeReturnedEvent event) {
 	BungeePacket packet = event.getPacket();
 	if (packet.getType() == BungeePacketType.CUSTOM) {
-		if (packet.getName().equals("Custom-Packet-Example")) {
-			Object returned = event.getReturnedObject();
+		if (packet.getName().equalsIgnoreCase("Custom-Packet-Example")) {
+			Object returned = event.getObject();
 			//code here
 		}
 	}
@@ -141,7 +141,7 @@ public void onPacketReturning(SkungeeReturningEvent event) {
 	BungeePacket packet = event.getPacket();
 	if (packet.isReturnable() {
 		if (packet.getType() == BungeePacketType.CUSTOM) {
-			if (packet.getName().equals("Custom-Packet-Example")) {
+			if (packet.getName().equalsIgnoreCase("Custom-Packet-Example")) {
 				//code here
 				packet.setObject(object);
 			}
