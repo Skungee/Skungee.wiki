@@ -5,7 +5,7 @@ Skungee allows plugin developers to access the entire Bungeecord API from Spigot
 
 To begin with Skungee you will need to grab the dependency of Skungee. Skungee currently uses Jitpack and can be done in the following format for Maven or Gradle;
 
-Jitpack: https://jitpack.io/#Skungee/Skungee/1.0.12
+Jitpack: [![](https://jitpack.io/v/Skungee/Skungee.svg)](https://jitpack.io/#Skungee/Skungee)
 
 ### Maven
 In your `pom.xml` add:
