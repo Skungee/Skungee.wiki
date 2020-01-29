@@ -38,7 +38,7 @@ dependencies {
   compile 'com.github.Skungee:Skungee:1.0.12'
 }
 ```
-Check the link above for SBT and leiningen support.
+Check the jitpack button above for SBT and leiningen support.
 
 All main API methods are shared in SkungeeAPI class https://github.com/Skungee/Skungee/blob/master/src/main/java/me/limeglass/skungee/api/SkungeeAPI.java
 
