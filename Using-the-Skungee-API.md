@@ -20,7 +20,7 @@ In your `pom.xml` add:
 <dependency>
     <groupId>com.github.Skungee</groupId>
     <artifactId>Skungee</artifactId>
-    <version>1.0.10</version>
+    <version>1.0.12</version>
 </dependency>
 
 ```
@@ -35,7 +35,7 @@ repositories {
 }
 
 dependencies {
-  compile 'com.github.Skungee:Skungee:1.0.10'
+  compile 'com.github.Skungee:Skungee:1.0.12'
 }
 ```
 Check the link above for SBT and leiningen support.
