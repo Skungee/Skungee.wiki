@@ -40,7 +40,7 @@ dependencies {
 ```
 Check the link above for SBT and leiningen support.
 
-All main API methods are shared in SkungeeAPI class https://github.com/TheLimeGlass/Skungee/blob/master/src/main/java/me/limeglass/skungee/api/SkungeeAPI.java
+All main API methods are shared in SkungeeAPI class https://github.com/Skungee/Skungee/blob/master/src/main/java/me/limeglass/skungee/api/SkungeeAPI.java
 
 ## Spigot side
 An example of getting the servers players are on;
